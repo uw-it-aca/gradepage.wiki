@@ -15,15 +15,13 @@ Step-by-step
 
     $ easy_install virtualenv
 
-     
-
-    Checkout the master of the gradepage project:
+Checkout the master of the gradepage project:
 
     $ git clone git@github.com:uw-it-aca/gradepage.git
 
         OR https://github.com/uw-it-aca/gradepage.git
 
-    Turn gradepage into a virtualenv:
+Turn gradepage into a virtualenv:
 
     $ virtualenv gradepage   
 
@@ -32,17 +30,18 @@ Step-by-step
     cd gradepage
     source bin/activate
 
-    Install required Python packages with pip:
+Install required Python packages with pip:
 
     $ pip install -r requirements.txt
 
-    Create a django project in the gradepage dir:
+Create a django project in the gradepage dir:
 
     $ django-admin.py startproject project .
 
     That '.' at the end is important!
 
-    Modify at least the following settings in project/settings.py:
+Modify at least the following settings in project/settings.py:
+
         Add to your INSTALLED_APPS:
 
             'compressor',
@@ -80,7 +79,7 @@ Step-by-step
            AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'
            
     
-Map urls to the myuw_mobile app by adding the following to urlpatterns in project/urls.py:
+Map urls to the gradepage app by adding the following to urlpatterns in project/urls.py:
 
     url(r'^', include('course_grader.urls')),
     url(r'^i18n', include('handlebars_i18n.urls')),
@@ -89,7 +88,7 @@ Map urls to the myuw_mobile app by adding the following to urlpatterns in projec
 
     $ python manage.py syncdb
 
-    You should now be able to run your development server:
+You should now be able to run your development server:
 
     $ python manage.py runserver 0.0.0.0:<your port>
 
