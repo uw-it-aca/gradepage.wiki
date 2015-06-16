@@ -19,7 +19,9 @@ Step-by-step
 
     Checkout the master of the gradepage project:
 
-    $ git clone git@github.com:uw-it-aca/gradepage.git OR https://github.com/uw-it-aca/gradepage.git
+    $ git clone git@github.com:uw-it-aca/gradepage.git
+
+        OR https://github.com/uw-it-aca/gradepage.git
 
     Turn gradepage into a virtualenv:
 
@@ -41,8 +43,16 @@ Step-by-step
     That '.' at the end is important!
 
     Modify at least the following settings in project/settings.py:
-        INSTALLED_APPS
-        (add: 'compressor', 'restclients', 'templatetag_handlebars', 'handlebars_i18n', 'userservice', 'authz_group', 'course_grader', 'grade_conversion_calculator')
+        Add to your INSTALLED_APPS:
+
+            'compressor',
+            'restclients',
+            'templatetag_handlebars',
+            'handlebars_i18n',
+            'userservice',
+            'authz_group',
+            'course_grader',
+            'grade_conversion_calculator',
 
         Add to your MIDDLEWARE_CLASSES:
 
