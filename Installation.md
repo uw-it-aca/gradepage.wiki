@@ -86,6 +86,8 @@ Map urls to the gradepage app by adding the following to urlpatterns in project/
     url(r'^support', include('userservice.urls')),
     url(r'^restclients', include('restclients.urls')),
 
+Create the gradepage database    
+
     $ python manage.py syncdb
 
 You should now be able to run your development server:
