@@ -27,8 +27,8 @@ Turn gradepage/ into a virtualenv:
 
     Activate your virtualenv:
 
-    cd gradepage
-    source bin/activate
+    $ cd gradepage
+    $ source bin/activate
 
 Install required Python packages with pip:
 
