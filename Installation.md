@@ -54,43 +54,34 @@ Modify at least the following settings in project/settings.py:
             'uw_saml',
             'course_grader.apps.CourseGraderConfig',
 
-        Add to your MIDDLEWARE:
 
-            'userservice.user.UserServiceMiddleware',
+        Add to MIDDLEWARE:
+
             'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',
+            'userservice.user.UserServiceMiddleware',
             'django_user_agents.middleware.UserAgentMiddleware',
 
 
-        Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
+        Add to TEMPLATE_CONTEXT_PROCESSORS:
 
-            TEMPLATE_CONTEXT_PROCESSORS = (
-            'django.contrib.auth.context_processors.auth',
-            'django.core.context_processors.debug',
-            'django.core.context_processors.i18n',
-            'django.core.context_processors.media',
-            'django.core.context_processors.static',
-            'django.core.context_processors.tz',
-            'django.contrib.messages.context_processors.messages',
-            'django.core.context_processors.request',
             'course_grader.context_processors.user',
             'course_grader.context_processors.has_less_compiled',
-            'course_grader.context_processors.debug_mode'
-            )
+            'course_grader.context_processors.debug_mode',
+            
 
-        Add: 
-           AUTHZ_GROUP_BACKEND = 'authz_group.authz_implementation.all_ok.AllOK'
-           
-    
 Map urls to the gradepage app by adding the following to urlpatterns in project/urls.py:
 
-    url(r'^', include('course_grader.urls')),
-    url(r'^i18n', include('handlebars_i18n.urls')),
-    url(r'^support', include('userservice.urls')),
-    url(r'^restclients', include('restclients.urls')),
+        re_path(r'^', include('course_grader.urls')),
+        re_path(r'^saml/', include('uw_saml.urls')),
+        re_path(r'^support/?', include('userservice.urls')),
+        re_path(r'^restclients/', include('rc_django.urls')),
+        re_path(r'^persistent_message/', include('persistent_message.urls')),
+        re_path(r'^jsi18n/$', JavaScriptCatalog.as_view(packages=['grade_conversion_calculator', 'course_grader']), name='javascript-catalog'),
+    
 
 Create the gradepage database    
 
-    $ python manage.py syncdb
+    $ python manage.py migrate
 
 You should now be able to run your development server:
 
