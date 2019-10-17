@@ -21,9 +21,9 @@ Checkout the master of the gradepage project:
 
         OR https://github.com/uw-it-aca/gradepage.git
 
-Turn gradepage into a virtualenv:
+Turn gradepage/ into a virtualenv:
 
-    $ virtualenv gradepage   
+    $ virtualenv -p python3 gradepage   
 
     Activate your virtualenv:
 
