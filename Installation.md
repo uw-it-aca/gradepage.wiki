@@ -32,7 +32,7 @@ Turn gradepage into a virtualenv:
 
 Install required Python packages with pip:
 
-    $ pip install -r requirements.txt
+    $ pip install .
 
 Create a django project in the gradepage dir:
 
@@ -45,18 +45,20 @@ Modify at least the following settings in project/settings.py:
         Add to your INSTALLED_APPS:
 
             'compressor',
-            'restclients',
-            'templatetag_handlebars',
-            'handlebars_i18n',
+            'django_user_agents',
+            'supporttools',
             'userservice',
-            'authz_group',
-            'course_grader',
+            'persistent_message',
+            'rc_django',
             'grade_conversion_calculator',
+            'uw_saml',
+            'course_grader.apps.CourseGraderConfig',
 
-        Add to your MIDDLEWARE_CLASSES:
+        Add to your MIDDLEWARE:
 
             'userservice.user.UserServiceMiddleware',
-            'django_mobileesp.middleware.UserAgentDetectionMiddleware'
+            'django.contrib.auth.middleware.PersistentRemoteUserMiddleware',
+            'django_user_agents.middleware.UserAgentMiddleware',
 
 
         Add to TEMPLATE_CONTEXT_PROCESSORS (may not exist in current django versions, so entire list):
