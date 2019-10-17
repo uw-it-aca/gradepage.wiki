@@ -1,7 +1,7 @@
 
 Prerequisites
 
-    A Python installation (2.5 or greater)
+    A Python installation (3.6 or greater)
     pip or easy_install
     git
 
